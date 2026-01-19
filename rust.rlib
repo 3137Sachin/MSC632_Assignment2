@@ -1,0 +1,15 @@
+fn main() {
+    // Ownership where Vec! allocates heap memory
+    let mut numbers = vec![1, 2, 3];
+
+    // Borrow (Mutable) but wihout transferring Ownership
+    {
+        let borrowed = &mut numbers;
+        borrowed.push(4);
+    }
+
+    // Print
+    println!("{:?}", numbers);
+
+    // Once Printed, the numbers go out of scope and the memeory is free again at this point!
+}
